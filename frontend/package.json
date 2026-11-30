@@ -15,7 +15,16 @@
   "dependencies": {
     "pinia": "^4.0.2",
     "vue": "^3.5.40",
-    "vue-router": "^5.2.0"
+    "vue-router": "^4.4.0",
+    "@floating-ui/vue": "^1.1.5",
+    "@vueuse/core": "^11.1.0",
+    "bootstrap": "^5.3.3",
+    "bootstrap-vue-next": "^1.0.2",
+    "echarts": "^5.5.0",
+    "vue-echarts": "^6.6.0",
+    "@fortawesome/fontawesome-svg-core": "^6.5.0",
+    "@fortawesome/free-solid-svg-icons": "^6.5.0",
+    "@fortawesome/vue-fontawesome": "^3.0.5"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",

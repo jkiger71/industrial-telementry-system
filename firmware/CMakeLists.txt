@@ -9,38 +9,44 @@ set(CMAKE_CXX_STANDARD 17)
 # 1. Initialize the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# 2. DEFINE THE FREERTOS CONFIG TARGET (Fixes your current error)
-# This points FreeRTOS to the root directory where your FreeRTOSConfig.h lives
+# ====================================================================
+# OFFICIAL FREERTOS CONFIGURATION MAP
+# ====================================================================
+# Tell the Pico SDK and FreeRTOS where the source code is located
+set(FREERTOS_KERNEL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/FreeRTOS-Kernel" CACHE PATH "")
+
+# Create the config target that FreeRTOS looks for to read your config file
 add_library(freertos_config INTERFACE)
 target_include_directories(freertos_config SYSTEM INTERFACE
-		${CMAKE_CURRENT_SOURCE_DIR}
+		${CMAKE_CURRENT_SOURCE_DIR} # Assumes FreeRTOSConfig.h is in root folder
 )
 
-# SET THE PROCESSOR TARGET PORT (Fixes your current warning/error)
-set(FREERTOS_PORT GCC_ARM_CM0 CACHE STRING "")
+# Tell CMake to pull in the RP2040 FreeRTOS port subdirectory
+# (Assuming your FreeRTOS-Kernel folder has the official Raspberry Pi port subfolder)
+add_subdirectory(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040 FreeRTOS-Kernel)
 
-# Pull in the FreeRTOS kernel folder
-add_subdirectory(FreeRTOS-Kernel)
-
-# 4. Define your main executable target
+# Define your main executable target with only YOUR application code
 add_executable(pico_iot_app
 		src/main.c
 		src/telemetry_sim.c
 		src/telemetry_sim.h
 		src/main.h
 		src/secrets.h
+		src/lwipopts.h
+		src/Sensors.c
+		src/Sensors.h
 )
 
-# 5. Bind the hardware libraries, Wi-Fi driver, and RTOS core together
+# Bind your executable to the Pico libraries AND the native FreeRTOS targets
 target_link_libraries(pico_iot_app
 		pico_stdlib
-		pico_cyw43_arch_lwip_threadsafe_background
-		FreeRTOSKernel
+		freertos_config
+		FreeRTOS-Kernel-Heap4   # Links the automated OS kernel using Heap 4 management
 )
 
-# Route standard output over the USB cable
+# Route standard output over the physical USB cable interface
 pico_enable_stdio_usb(pico_iot_app 1)
 pico_enable_stdio_uart(pico_iot_app 0)
 
-# Generate the .uf2 file for flash loading
+# Generate the final .uf2 binary file for flash loading
 pico_add_extra_outputs(pico_iot_app)

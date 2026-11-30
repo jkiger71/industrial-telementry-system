@@ -1,11 +1,27 @@
-<script setup lang="js"></script>
-
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div id="app">
+    <banner/>
+    <main class="main-content">
+        <router-view />
+    </main>
+  </div>
 </template>
 
-<style scoped></style>
+<script setup>
+import Banner from './components/Banner.vue';
+</script>
+
+<style>
+/* Global styles only */
+body {
+  margin: 0;
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+</style>

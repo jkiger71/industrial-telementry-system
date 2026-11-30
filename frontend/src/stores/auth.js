@@ -33,7 +33,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  function logout() {
+  function logout() { //TODO endpoint to logout on django
     user.value = null
     token.value = null
     localStorage.removeItem('user')

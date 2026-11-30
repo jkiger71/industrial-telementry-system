@@ -1,6 +1,29 @@
 # Ignore build directories
 /cmake-build-*/
-/.idea/
+
 
 # Ignore private credentials and keys
 src/secrets.h
+
+# Python virtual environment folder
+.venv/
+# Root IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+# Root Secrets & Keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+#
+node_modules/
+logs.txt
+*.txt
+logs/

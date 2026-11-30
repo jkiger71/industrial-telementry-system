@@ -1,6 +1,11 @@
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 
+// Include Pico-specific SDK definitions before configuring FreeRTOS
+#ifndef __ASSEMBLER__
+#include <pico/version.h>
+#endif
+
 // --------------------------------------------------------------------
 // ⚙️ Hardware and Clock Settings
 // --------------------------------------------------------------------
@@ -26,6 +31,7 @@
 #define configUSE_CO_ROUTINES                      0
 #define configUSE_16_BIT_TICKS                     0
 #define configUSE_MUTEXES                          1
+#define configUSE_RECURSIVE_MUTEXES                1
 #define configUSE_TIMERS                           1
 #define configTIMER_TASK_PRIORITY                  (configMAX_PRIORITIES - 1)
 #define configTIMER_QUEUE_LENGTH                   10
@@ -42,23 +48,20 @@
 #define INCLUDE_vTaskDelayUntil                    1
 #define INCLUDE_vTaskDelay                         1
 #define INCLUDE_uxTaskGetStackHighWaterMark        1
+#define INCLUDE_xTimerPendFunctionCall             1
+#define INCLUDE_xSemaphoreGetMutexHolder           1
 
 // --------------------------------------------------------------------
 // 💥 Critical Error Handling Hooks
 // --------------------------------------------------------------------
-// Halts execution if a task overflows its allocated stack memory
 #define configUSE_MALLOC_FAILED_HOOK               0
 #define configCHECK_FOR_STACK_OVERFLOW             2
+#define configENABLE_MPU                           0
 
 // --------------------------------------------------------------------
 // 📌 RP2040 ARM Cortex-M0+ Specific Interrupt Settings
 // --------------------------------------------------------------------
-#define configKERNEL_INTERRUPT_PRIORITY            255
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY       191
-
-// Map FreeRTOS handlers smoothly to standard ARM exception vectors
-#define vPortSVCHandler                             isr_svc
-#define xPortPendSVHandler                          isr_pendsv
-#define xPortSysTickHandler                         isr_systick
+// NOTE: The self-referencing vPortSVCHandler definitions were removed!
+// The official 'pico_rtos_freertos' port binds vectors automatically.
 
 #endif /* FREERTOS_CONFIG_H */
